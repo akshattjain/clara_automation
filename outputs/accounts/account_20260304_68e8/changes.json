@@ -1,0 +1,21 @@
+{
+  "changed_fields": {
+    "company_info.company_name": {
+      "old_value": null,
+      "new_value": "Ben's Service Solutions",
+      "change_type": "added"
+    },
+    "business_hours.standard_hours.saturday.start": {
+      "old_value": null,
+      "new_value": "09:00",
+      "change_type": "added"
+    },
+    "business_hours.standard_hours.saturday.end": {
+      "old_value": null,
+      "new_value": "13:00",
+      "change_type": "added"
+    }
+  },
+  "timestamp": "2026-03-04T07:12:18.232800Z",
+  "summary": "3 fields changed from v1 to v2"
+}

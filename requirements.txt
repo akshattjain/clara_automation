@@ -1,0 +1,38 @@
+# Clara AI Automation Pipeline - Python Dependencies
+# Zero-cost, open-source only
+
+# JSON and file handling
+python-dotenv==1.0.0                  # Environment variables
+pyyaml==6.0                           # YAML parsing
+
+# Text processing and NLP
+regex==2023.12.25                     # Advanced regex patterns
+
+# Logging and monitoring
+colorlog==6.7.0                       # Colored logging output
+
+# Testing
+pytest==7.4.3                         # Unit testing
+pytest-cov==4.1.0                     # Coverage reports
+
+# Code quality
+black==23.12.1                        # Code formatting
+flake8==6.1.0                         # Linting
+
+# HTTP and API (for future phases)
+requests==2.31.0                      # HTTP requests
+
+# Data validation
+jsonschema==4.20.0                    # JSON schema validation
+
+# Optional: Local LLM (if you want to use it)
+# ollama==0.0.0                       # For local LLM inference (optional)
+
+# Optional: Spreadsheet output (Phase 5)
+openpyxl==3.1.2                       # Excel/XLSX support
+
+# Optional: Web UI (Phase 6)
+flask==3.0.0                          # Simple web framework
+
+# Transcription (if needed)
+# openai-whisper==20231117            # Local speech-to-text (optional)

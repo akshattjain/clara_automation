@@ -1,0 +1,127 @@
+{
+  "account_id": "account_20260304_68e8",
+  "version": "v1",
+  "source_call_type": "demo",
+  "created_date": "2026-03-04T06:51:46.222663Z",
+  "company_info": {
+    "company_name": null,
+    "industry": "service_trade_residential_hvac_plumbing",
+    "location": {
+      "address": null,
+      "city": null,
+      "state": null,
+      "timezone": null
+    },
+    "contact_person": "Ben",
+    "phone": null
+  },
+  "services": {
+    "services_supported": [
+      "service calls (residential)",
+      "emergency repairs"
+    ],
+    "service_descriptions": "Service call fee: $115 (call-out to site). Hourly rate: $98/hour residential ($49 for half-hour increments)"
+  },
+  "emergency": {
+    "emergency_definition": [
+      "calls from property management (gas station emergencies)",
+      "emergency repairs from existing customers"
+    ],
+    "non_emergency_definition": [
+      "new client inquiries",
+      "appointment scheduling requests",
+      "quote/estimate requests"
+    ]
+  },
+  "business_hours": {
+    "standard_hours": {
+      "monday_to_friday": {
+        "start": "08:00",
+        "end": "17:30",
+        "timezone": null
+      },
+      "saturday": {
+        "start": null,
+        "end": null,
+        "timezone": null
+      },
+      "sunday": {
+        "start": null,
+        "end": null,
+        "timezone": null
+      }
+    },
+    "holiday_handling": null
+  },
+  "routing": {
+    "emergency_routing": {
+      "rules": [
+        {
+          "condition": "emergency call from property management or existing customer",
+          "action": "transfer_to",
+          "target": "Ben's second phone number",
+          "timeout": null,
+          "priority": 1,
+          "fallback": "voicemail or callback"
+        }
+      ],
+      "confirmation_needed": false
+    },
+    "non_emergency_routing": {
+      "rules": [
+        {
+          "condition": "new client inquiry, appointment request, or quote",
+          "action": "collect_details",
+          "target": "collect name, phone, service need; Ben follows up",
+          "timeout": null,
+          "priority": 1
+        }
+      ]
+    },
+    "after_hours_routing": {
+      "behavior": "transfer_to_emergency",
+      "emergency_only": true,
+      "target": "Ben's second phone number (property management emergency line)",
+      "callback_promised": true
+    }
+  },
+  "transfer": {
+    "transfer_protocol": {
+      "greeting_before_transfer": null,
+      "timeout_seconds": null,
+      "retry_count": null,
+      "hold_message": null
+    },
+    "transfer_failure_protocol": {
+      "what_to_do": "voicemail_or_callback",
+      "what_to_say": null,
+      "fallback_contact": "Ben (primary contact)"
+    }
+  },
+  "integrations": {
+    "servicetrade": {
+      "integrated": false,
+      "constraints": []
+    },
+    "servicetitan": {
+      "integrated": false,
+      "constraints": []
+    },
+    "other_systems": []
+  },
+  "call_flows": {
+    "business_hours_flow_summary": "During business hours (Mon-Fri 8am-5:30pm), Clara answers calls. For new clients/small jobs: collect name, phone, service details. If emergency: transfer to Ben. If non-emergency: collect details and confirm callback. Ben currently handles all calls personally and has contractors with direct field phone numbers.",
+    "after_hours_flow_summary": "After hours, only emergency calls from property management (Gina managing ~20 gas stations) are transferred to Ben's second number. All other after-hours calls get callback message. Property management has priority access."
+  },
+  "questions_or_unknowns": [
+    "Company name not mentioned in call",
+    "Timezone not specified",
+    "Company address not mentioned",
+    "Exact transfer timeout not specified",
+    "Saturday/Sunday hours not discussed",
+    "Ben's phone numbers to be sent via email post-call",
+    "Holiday handling not discussed",
+    "Exact transfer failure message not specified"
+  ],
+  "notes": "Ben (owner) takes all calls personally. Has contractors in field with direct phone numbers. Key customer: Gina from property management (handles ~20 gas stations, mostly night emergencies). Main pain point: new client calls, small jobs, daily service calls without existing relationship. Ben getting second phone line by Friday. Current setup: conditional forwarding on Android (if Ben doesn't answer, forward to Clara). Once second line ready: Clara first point of contact with transfer option. Testing scheduled Friday 2pm. Website contains most service information. Pricing structure: $115 service call fee + $98/hour ($49 half-hour) for residential."
+}
